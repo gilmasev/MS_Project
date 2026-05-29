@@ -1,0 +1,58 @@
+# *********** file processing ***********
+
+# copying files from local machine to HPC
+scp -r . galvarez@spartan03.sjsu.edu:/scratch/home/galvarez/Digest2_files/ 
+
+#concatenate files 
+cat barcode06/*.fastq > cat_barcode06.fastq
+
+#fastqc
+conda activate fastqc_env
+fastqc *.fastq -o raw_fastqc_results
+#copy to local machine from HPC
+scp -r 'galvarez@spartan03.sjsu.edu:/scratch/home/galvarez/Digest3_files/raw_fastqc_results/*.html' '/Users/gilma/Library/CloudStorage/GoogleDrive-gilma.sevillaalvarez@sjsu.edu/My Drive/Ouverney-Gilma/FastQC_result/Digest3/raw'
+
+#porechop
+conda activate porechop_env
+for f in *.fastq; do
+> base=$(basename "$f" .fastq)
+> porechop -i "$f" -o porechop_results/"${base}_trimmed.fastq" --threads 8
+> done
+
+#fastp
+conda activate fastp_env
+# see documentation files in Google Drive
+
+#fastQC again
+conda activate fastqc_env
+cd /scratch/home/galvarez/Digest3_files/fastp_results
+fastqc *.fastq -o /scratch/home/galvarez/Digest3_files/fastp_results
+#copy to local machine
+scp -r 'galvarez@spartan03.sjsu.edu:/scratch/home/galvarez/Digest3_files/fastp_results/fastqc_results/*.html' '/Users/gilma/Library/CloudStorage/GoogleDrive-gilma.sevillaalvarez@sjsu.edu/My Drive/Ouverney-Gilma/FastQC_result/Digest3/fastp'
+
+
+
+
+
+# *********** run NanoASV *********** 
+#https://github.com/ImagoXV/NanoASV
+
+source /opt/Miniconda3/Miniconda3-py312_24.9.2-0-science/bin/activate   # activates conda
+conda activate NanoASV
+
+cd /scratch/home/galvarez/NanoASV #should run the pipeline from this directory every time
+
+nanoasv -d /scratch/home/galvarez/Digest3_files/for_NanoASV -o /scratch/home/galvarez/NanoASV/Results/Results_Digest3 --minlength 25 --maxlength 2000 --num-process 8 
+
+
+
+
+#copy metadata to HPC from local machine
+scp -r "/Users/gilma/gilma.sevillaalvarez@sjsu.edu - Google Drive/My Drive/Ouverney-Gilma/metadata.csv" "galvarez@spartan03.sjsu.edu:/scratch/home/galvarez/Digest6_files/for_analysis/for_NanoASV"
+
+# copy results from HPC to local machine
+scp -r galvarez@spartan03.sjsu.edu:/scratch/home/galvarez/NanoASV/Results/Results .
+
+
+
+

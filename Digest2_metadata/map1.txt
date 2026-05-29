@@ -1,0 +1,7 @@
+barcode01 treatment01
+barcode02 treatment02
+barcode03 treatment03
+barcode04 treatment04
+barcode05 treatment05
+barcode06 treatment07
+ 

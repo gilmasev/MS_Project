@@ -1,0 +1,7 @@
+git clone https://github.com/ImagoXV/NanoASV.git
+source /opt/Miniconda3/Miniconda3-py312_24.9.2-0-science/bin/activate   # activates conda
+(base) [galvarez@spartan03 ~]$ bash /scratch/home/galvarez/NanoASV/config/install.sh
+(base) [galvarez@spartan03 ~]$ conda activate NanoASV
+
+
+
