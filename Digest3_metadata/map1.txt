@@ -1,7 +1,0 @@
-barcode17 treatment01
-barcode18 treatment02
-barcode19 treatment03
-barcode20 treatment04
-barcode21 treatment05
-barcode22 treatment07
- 
